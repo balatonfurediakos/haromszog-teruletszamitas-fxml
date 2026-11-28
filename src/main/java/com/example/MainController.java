@@ -23,10 +23,17 @@ public class MainController {
 
     @FXML
     void onClickAboutButton(ActionEvent event) {
+        
         Alert alert = new  Alert(AlertType.INFORMATION);
         alert.setTitle("Névjegy");
         alert.setHeaderText("Triangle névjegye");
-        alert.setContentText("Triangle\nVerzió 0.9\nCopyright (c) 2026, Balatonfüredi Ákos\nSzerző: Balatonfüredi Ákos");
+        alert.setContentText(
+        "Triangle\nVerzió 0.9\n"+
+        "Copyright (c) 2026, Balatonfüredi Ákos\n"+
+        "Szerző: Balatonfüredi Ákos\nLicenc: Külker Gimi"
+        );
+
+        alert.initOwner(App.currentStage);
         alert.show();
     }
 
@@ -36,13 +43,9 @@ public class MainController {
 
         String heightStr = heightField.getText();
 
-        if (heightStr.equals("67") || baseStr.equals("67")) {
-        Alert alert = new Alert(AlertType.WARNING);
-        alert.setTitle("67");
-        alert.setHeaderText("six seven");
-        alert.setContentText("676767676767676767676767676767");
-        alert.showAndWait();
-    }
+        isSixSeven(baseStr);
+        isSixSeven(heightStr);
+
         double base = -1;
         double height = -1;
 
@@ -69,7 +72,9 @@ public class MainController {
             alert.setTitle("Hiba!");
             alert.setHeaderText("Beviteli hiba...");
             alert.setContentText("Az alap és a magasság nem lehet nulla, vagy kisebb szám.");
-            alert.showAndWait();
+
+            alert.initOwner(App.currentStage);
+            alert.show();
             return ;
         }
         
@@ -83,7 +88,9 @@ public class MainController {
             alert.setTitle("Hiba!");
             alert.setHeaderText("Beviteli hiba...");
             alert.setContentText("Az alap, vagy a magasság helytelen.");
-            alert.showAndWait();
+
+            alert.initOwner(App.currentStage);
+            alert.show();
         }
 
 
@@ -102,4 +109,15 @@ public class MainController {
         areaField.clear();
     }
 
+    public static void isSixSeven(String str) {
+        if (str.equals("67")) {
+        Alert alert = new Alert(AlertType.WARNING);
+        alert.setTitle("67");
+        alert.setHeaderText("six seven");
+        alert.setContentText("676767676767676767676767676767");
+
+        alert.initOwner(App.currentStage);
+        alert.show();
+    }
+    }
 }
