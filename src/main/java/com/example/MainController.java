@@ -23,7 +23,7 @@ public class MainController {
 
     @FXML
     void onClickAboutButton(ActionEvent event) {
-        
+
         Alert alert = new  Alert(AlertType.INFORMATION);
         alert.setTitle("Névjegy");
         alert.setHeaderText("Triangle névjegye");
@@ -39,59 +39,38 @@ public class MainController {
 
     @FXML
     void onClickCalcButton(ActionEvent event) {
-        String baseStr = baseField.getText();
 
-        String heightStr = heightField.getText();
+        TriangleDto triangleDto = getData();
 
-        isSixSeven(baseStr);
-        isSixSeven(heightStr);
+        isSixSeven(triangleDto.baseStr);
+        isSixSeven(triangleDto.heightStr);
 
         double base = -1;
         double height = -1;
 
-        boolean isGoodInput = true;
-
-        if (baseStr.isEmpty() || heightStr.isEmpty()) {
-            isGoodInput = false;
-        }
-
-        String regex = "\\d+(\\.\\d+)?";
-
-        if (!baseStr.matches(regex) || !heightStr.matches(regex)) {
-            isGoodInput = false;
-        }
+        boolean isGoodInput = false;
+        isGoodInput = isNotEmpty(triangleDto);
+        isGoodInput = isNumber(triangleDto);
 
         if(isGoodInput){
 
-        base = Double.parseDouble(baseStr);
-        height = Double.parseDouble(heightStr);
+            base = Double.parseDouble(triangleDto.baseStr);
+            height = Double.parseDouble(triangleDto.heightStr);
 
-        if (base <= 0||height<=0) {
-            System.err.println("Hiba! A bemenet helytelen");
-            Alert alert = new Alert(AlertType.WARNING);
-            alert.setTitle("Hiba!");
-            alert.setHeaderText("Beviteli hiba...");
-            alert.setContentText("Az alap és a magasság nem lehet nulla, vagy kisebb szám.");
+            isGoodInput = isBiggerThanZero(base);
+            isGoodInput = isBiggerThanZero(height);
 
-            alert.initOwner(App.currentStage);
-            alert.show();
-            return ;
-        }
-        
-        double area = base*height/2;
-
-        areaField.setText(Double.toString(area));
-        }
+            if (isGoodInput) {
+                Triangle triangle = new Triangle(base,height);
+                areaField.setText(Double.toString(triangle.getArea()));
+            }
+            else{
+                lessThanZeroError();
+            }
+            }
         else{
-            System.err.println("Hiba! A bemenet helytelen");
-            Alert alert = new Alert(AlertType.WARNING);
-            alert.setTitle("Hiba!");
-            alert.setHeaderText("Beviteli hiba...");
-            alert.setContentText("Az alap, vagy a magasság helytelen.");
-
-            alert.initOwner(App.currentStage);
-            alert.show();
-        }
+                wrongInputError();
+            }
 
 
     }
@@ -109,7 +88,71 @@ public class MainController {
         areaField.clear();
     }
 
-    public static void isSixSeven(String str) {
+
+    //Fuggvenyek
+    //_____________________________________-
+
+    private TriangleDto getData(){
+        TriangleDto triangleDto = new TriangleDto();
+        triangleDto.baseStr = baseField.getText();
+        triangleDto.heightStr = heightField.getText();
+        return  triangleDto;
+    }
+
+
+    private  boolean isNotEmpty(TriangleDto triangleDto) {
+        if (triangleDto.baseStr.isEmpty()||triangleDto.heightStr.isEmpty()) {
+            return false;
+        }
+        return true;
+    }
+
+
+    public static boolean isNumber(TriangleDto triangleDto) {
+        String regex = "\\d+(\\.\\d+)?";
+        if (!triangleDto.heightStr.matches(regex) ||
+            !triangleDto.baseStr.matches(regex)) {
+            return false;
+        }
+        return true;
+    }
+
+
+    private boolean isBiggerThanZero(double duble){
+        if (duble<=0) {
+            return false;
+        }
+        return true;
+    }
+
+    
+    private void wrongInputError(){
+        System.err.println("Hiba! A bemenet helytelen");
+        Alert alert = new Alert(AlertType.WARNING);
+        alert.setTitle("Hiba!");
+        alert.setHeaderText("Beviteli hiba...");
+        alert.setContentText("Vagy nincs bemenet, vagy nem szám.");
+        alert.initOwner(App.currentStage);
+        alert.show();
+    }
+
+
+    private void lessThanZeroError(){
+        System.err.println("Hiba! A bemenet helytelen");
+        Alert alert = new Alert(AlertType.WARNING);
+        alert.setTitle("Hiba!");
+        alert.setHeaderText("Beviteli hiba...");
+        alert.setContentText("Az alap és a magasság nem lehet nulla, vagy kisebb szám.");
+        alert.initOwner(App.currentStage);
+        alert.show();
+    }
+
+
+
+
+    //67
+    //__________________________________________
+    private void isSixSeven(String str) {
         if (str.equals("67")) {
         Alert alert = new Alert(AlertType.WARNING);
         alert.setTitle("67");
