@@ -28,20 +28,46 @@ public class MainController {
     @FXML
     void onClickCalcButton(ActionEvent event) {
         String baseStr = baseField.getText();
- 
+
         String heightStr = heightField.getText();
 
-        if (heightStr.equals("67")||baseStr.equals("67"))  {
+        if (heightStr.equals("67") || baseStr.equals("67")) {
+        Alert alert = new Alert(AlertType.WARNING);
+        alert.setTitle("67");
+        alert.setHeaderText("six seven");
+        alert.setContentText("676767676767676767676767676767");
+        alert.showAndWait();
+    }
+        double base = -1;
+        double height = -1;
+
+        boolean isGoodInput = true;
+
+        if (baseStr.isEmpty() || heightStr.isEmpty()) {
+            isGoodInput = false;
+        }
+
+        String regex = "\\d+(\\.\\d+)?";
+
+        if (!baseStr.matches(regex) || !heightStr.matches(regex)) {
+            isGoodInput = false;
+        }
+
+        if(isGoodInput){
+
+        base = Double.parseDouble(baseStr);
+        height = Double.parseDouble(heightStr);
+
+        if (base <= 0||height<=0) {
+            System.err.println("Hiba! A bemenet helytelen");
             Alert alert = new Alert(AlertType.WARNING);
-            alert.setTitle("67");
-            alert.setHeaderText("six seven");
-            alert.setContentText("676767676767676767676767676767");
+            alert.setTitle("Hiba!");
+            alert.setHeaderText("Beviteli hiba...");
+            alert.setContentText("Az alap és a magasság nem lehet nulla, vagy kisebb szám.");
+            alert.showAndWait();
+            return ;
         }
         
-       if(!baseStr.isEmpty() && !heightStr.isEmpty()){
-
-        double base = Double.parseDouble(baseStr);
-        double height = Double.parseDouble(heightStr);
         double area = base*height/2;
 
         areaField.setText(Double.toString(area));
@@ -52,6 +78,7 @@ public class MainController {
             alert.setTitle("Hiba!");
             alert.setHeaderText("Beviteli hiba...");
             alert.setContentText("Az alap, vagy a magasság helytelen.");
+            alert.showAndWait();
         }
 
 
