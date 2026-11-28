@@ -1,5 +1,6 @@
 package com.example;
 
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -22,7 +23,11 @@ public class MainController {
 
     @FXML
     void onClickAboutButton(ActionEvent event) {
-
+        Alert alert = new  Alert(AlertType.INFORMATION);
+        alert.setTitle("Névjegy");
+        alert.setHeaderText("Triangle névjegye");
+        alert.setContentText("Triangle\nVerzió 0.9\nCopyright (c) 2026, Balatonfüredi Ákos\nSzerző: Balatonfüredi Ákos");
+        alert.show();
     }
 
     @FXML
@@ -86,12 +91,15 @@ public class MainController {
 
     @FXML
     void onClickExitButton(ActionEvent event) {
-
+        Platform.exit();
+        //System.exit() nem hivatalos megoldas.
     }
 
     @FXML
     void onClickResetButton(ActionEvent event) {
-
+        baseField.clear();
+        heightField.clear();
+        areaField.clear();
     }
 
 }
