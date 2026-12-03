@@ -28,12 +28,13 @@ public class MainController {
         alert.setTitle("Névjegy");
         alert.setHeaderText("Triangle névjegye");
         alert.setContentText(
-        "Triangle\nVerzió 0.9\n"+
+        "Triangle\nVerzió 1.0\n"+
         "Copyright (c) 2026, Balatonfüredi Ákos\n"+
-        "Szerző: Balatonfüredi Ákos\nLicenc: Külker Gimi"
+        "Szerző: Balatonfüredi Ákos\nLicenc: Külker"
         );
 
         alert.initOwner(App.currentStage);
+        alert.setResizable(true);
         alert.show();
     }
 
